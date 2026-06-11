@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior Dashboard Dek 69</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="page page-dashboard">
+    <section class="panel hero-panel">
+      <div class="split-header">
+        <div>
+          <div class="tag">Senior Monitoring Path</div>
+          <h1 class="title">หน้ารุ่นพี่ <span class="accent">Dek 69</span></h1>
+          <p class="subtitle">
+            จัดการรายชื่อรุ่นพี่ ดูผลว่ารุ่นน้องคนไหนสุ่มได้ใครแบบสด ๆ และรีสต็อกสำหรับรอบใหม่
+            ได้ก็ต่อเมื่อพี่ในรอบปัจจุบันถูกสุ่มครบทุกคนแล้วเท่านั้น
+          </p>
+        </div>
+        <div class="toolbar">
+          <span class="live-indicator">Live Sync</span>
+          <a class="nav-link" href="../">กลับหน้า Login</a>
+          <a class="nav-link" href="../dek69/">ไปหน้าสุ่ม</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Current Round</span>
+          <strong id="statRound" class="stat-value">1</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Active Seniors</span>
+          <strong id="statSeniors" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Assignments This Round</span>
+          <strong id="statAssigned" class="stat-value">0</strong>
+        </article>
+      </div>
+
+      <div class="pill-row" id="statusPills"></div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel form-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Add Senior</span>
+            <h2>เพิ่มรายชื่อรุ่นพี่</h2>
+          </div>
+        </div>
+
+        <form id="addSeniorForm" class="stack-form" novalidate>
+          <div class="field">
+            <label for="seniorName">ชื่อรุ่นพี่</label>
+            <input id="seniorName" name="seniorName" type="text" placeholder="เช่น P'Name" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="seniorCode">รหัสพี่ / alias</label>
+              <input id="seniorCode" name="seniorCode" type="text" placeholder="เช่น CS69-01">
+            </div>
+            <div class="field">
+              <label for="seniorContact">ช่องทางติดต่อ</label>
+              <input id="seniorContact" name="seniorContact" type="text" placeholder="เช่น Line: @name">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="seniorHint">คำใบ้ (แสดงให้รุ่นน้องเห็นแทนชื่อ)</label>
+            <textarea id="seniorHint" name="seniorHint" placeholder="เช่น ชอบเล่นเกม FPS เก่งวิชาฐานข้อมูล" required></textarea>
+            <small class="hint">รุ่นน้องจะเห็นเฉพาะคำใบ้นี้ ไม่เห็นชื่อ รหัส หรือช่องทางติดต่อ</small>
+          </div>
+
+          <button class="primary-button" type="submit">ADD SENIOR</button>
+          <div id="addSeniorStatus" class="status-message" aria-live="polite"></div>
+        </form>
+
+        <div class="section-head" style="margin-top: 26px;">
+          <div>
+            <span class="eyebrow">Bulk Import</span>
+            <h3>เพิ่มหลายคนพร้อมกัน</h3>
+          </div>
+        </div>
+
+        <form id="bulkImportForm" class="stack-form" novalidate>
+          <div class="field">
+            <label for="bulkImport">รูปแบบ 1 บรรทัดต่อ 1 คน</label>
+            <textarea id="bulkImport" placeholder="P'Alpha|CS69-01|Line: @alpha|ชอบเล่นกีตาร์&#10;P'Beta|CS69-02|Line: @beta|สาย backend"></textarea>
+            <small class="hint">ใช้รูปแบบ `ชื่อ|รหัสพี่|ช่องทางติดต่อ|คำใบ้` ช่องคำใบ้จำเป็นสำหรับให้รุ่นน้องเห็น</small>
+          </div>
+
+          <div class="toolbar">
+            <button class="secondary-button" type="submit">นำเข้ารายชื่อ</button>
+            <button id="demoButton" class="ghost-button" type="button">เติมชุดตัวอย่างสำหรับทดสอบ</button>
+          </div>
+          <div id="bulkImportStatus" class="status-message" aria-live="polite"></div>
+        </form>
+
+        <div class="panel-footnote">
+          หน้า `dek69/` และ `senior/` จะซิงก์กันแบบทันทีในเบราว์เซอร์เดียวกัน
+          เหมาะสำหรับการเดโมหรือใช้งานภายในเครื่องเดียวกัน หากต้องการใช้หลายเครื่องพร้อมกันจริงควรต่อ backend เพิ่ม
+        </div>
+      </section>
+
+      <section class="panel content-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Round Control</span>
+            <h2>จัดการรอบการสุ่ม</h2>
+          </div>
+        </div>
+
+        <div class="stack">
+          <button id="restockButton" class="primary-button" type="button">RESTOCK NEXT ROUND</button>
+          <div id="restockStatus" class="status-message" aria-live="polite"></div>
+
+          <div class="toolbar" style="margin-top:8px;">
+            <button id="clearAssignmentsButton" class="secondary-button" type="button">เคลียร์ผลการสุ่ม</button>
+            <button id="clearSeniorsButton" class="secondary-button" type="button" style="border-color: rgba(255, 122, 147, 0.4); color: #ffc2cf;">เคลียร์รายชื่อรุ่นพี่ทั้งหมด</button>
+          </div>
+          <div id="clearStatus" class="status-message" aria-live="polite"></div>
+        </div>
+
+        <div class="note-box">
+          ปุ่มรีสต็อกจะทำงานได้ก็ต่อเมื่อรุ่นพี่ทั้งหมดในรอบนี้ถูกสุ่มครบแล้ว
+          หลังรีสต็อก ระบบจะเริ่มรอบใหม่และอนุญาตให้สุ่มรุ่นพี่ชุดเดิมได้อีกครั้ง
+          <br><br>
+          ปุ่ม <strong>เคลียร์ผลการสุ่ม</strong> จะลบเฉพาะผลที่น้องสุ่มได้ทั้งหมด (รุ่นพี่ยังอยู่ครบ)
+          ส่วน <strong>เคลียร์รายชื่อรุ่นพี่ทั้งหมด</strong> จะลบทั้งรุ่นพี่และผลการสุ่ม
+        </div>
+      </section>
+    </section>
+
+    <section class="helper-grid">
+      <section class="panel content-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Senior Roster</span>
+            <h2>รายชื่อรุ่นพี่ในระบบ</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ชื่อรุ่นพี่</th>
+                <th>รหัสพี่</th>
+                <th>ติดต่อ</th>
+                <th>คำใบ้ (โชว์ให้น้อง)</th>
+                <th>สถานะรอบนี้</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="seniorTableBody"></tbody>
+          </table>
+        </div>
+        <div id="seniorEmptyState" class="empty-state"></div>
+      </section>
+
+      <section class="panel content-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Live Assignments</span>
+            <h2>ใครสุ่มได้ใคร</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รุ่นน้อง</th>
+                <th>อีเมล</th>
+                <th>พี่รหัส</th>
+                <th>เวลา</th>
+              </tr>
+            </thead>
+            <tbody id="assignmentTableBody"></tbody>
+          </table>
+        </div>
+        <div id="assignmentEmptyState" class="empty-state"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="../app.js"></script>
+  <script>
+    const app = window.Dek69App;
+    const addSeniorForm = document.getElementById("addSeniorForm");
+    const bulkImportForm = document.getElementById("bulkImportForm");
+    const demoButton = document.getElementById("demoButton");
+    const restockButton = document.getElementById("restockButton");
+    const clearAssignmentsButton = document.getElementById("clearAssignmentsButton");
+    const clearSeniorsButton = document.getElementById("clearSeniorsButton");
+    const clearStatus = document.getElementById("clearStatus");
+    const statRound = document.getElementById("statRound");
+    const statSeniors = document.getElementById("statSeniors");
+    const statAssigned = document.getElementById("statAssigned");
+    const statusPills = document.getElementById("statusPills");
+    const seniorTableBody = document.getElementById("seniorTableBody");
+    const assignmentTableBody = document.getElementById("assignmentTableBody");
+    const seniorEmptyState = document.getElementById("seniorEmptyState");
+    const assignmentEmptyState = document.getElementById("assignmentEmptyState");
+    const addSeniorStatus = document.getElementById("addSeniorStatus");
+    const bulkImportStatus = document.getElementById("bulkImportStatus");
+    const restockStatus = document.getElementById("restockStatus");
+
+    addSeniorForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      try {
+        app.addSenior({
+          name: document.getElementById("seniorName").value,
+          code: document.getElementById("seniorCode").value,
+          contact: document.getElementById("seniorContact").value,
+          hint: document.getElementById("seniorHint").value
+        });
+        addSeniorForm.reset();
+        showStatus(addSeniorStatus, "เพิ่มรายชื่อรุ่นพี่สำเร็จ", "success");
+      } catch (error) {
+        showStatus(addSeniorStatus, error.message || "เพิ่มรายชื่อไม่สำเร็จ", "error");
+      }
+    });
+
+    bulkImportForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      try {
+        app.importSeniors(document.getElementById("bulkImport").value);
+        bulkImportForm.reset();
+        showStatus(bulkImportStatus, "นำเข้ารายชื่อสำเร็จ", "success");
+      } catch (error) {
+        showStatus(bulkImportStatus, error.message || "นำเข้ารายชื่อไม่สำเร็จ", "error");
+      }
+    });
+
+    demoButton.addEventListener("click", function () {
+      try {
+        app.addDemoSeniors();
+        showStatus(bulkImportStatus, "เติมชุดตัวอย่างสำหรับทดสอบแล้ว", "success");
+      } catch (error) {
+        showStatus(bulkImportStatus, error.message || "ไม่สามารถเติมชุดตัวอย่างได้", "error");
+      }
+    });
+
+    restockButton.addEventListener("click", function () {
+      try {
+        app.restockSeniors();
+        showStatus(restockStatus, "เริ่มรอบใหม่เรียบร้อยแล้ว", "success");
+      } catch (error) {
+        showStatus(restockStatus, error.message || "รีสต็อกไม่สำเร็จ", "error");
+      }
+    });
+
+    clearAssignmentsButton.addEventListener("click", function () {
+      if (!window.confirm("ยืนยันลบผลการสุ่มทั้งหมด? รุ่นพี่จะยังอยู่ครบ")) {
+        return;
+      }
+      try {
+        app.clearAssignments();
+        showStatus(clearStatus, "ลบผลการสุ่มเรียบร้อยแล้ว", "success");
+      } catch (error) {
+        showStatus(clearStatus, error.message || "ลบไม่สำเร็จ", "error");
+      }
+    });
+
+    clearSeniorsButton.addEventListener("click", function () {
+      if (!window.confirm("ยืนยันลบรายชื่อรุ่นพี่และผลการสุ่มทั้งหมด? การกระทำนี้ย้อนกลับไม่ได้")) {
+        return;
+      }
+      try {
+        app.clearSeniors();
+        showStatus(clearStatus, "ลบรายชื่อรุ่นพี่และผลการสุ่มทั้งหมดแล้ว", "success");
+      } catch (error) {
+        showStatus(clearStatus, error.message || "ลบไม่สำเร็จ", "error");
+      }
+    });
+
+    app.subscribe(function (state) {
+      const stats = app.getStats(state);
+      const currentAssignments = app.getAssignmentsForRound(state);
+      const currentAssignedIds = new Set(currentAssignments.map((item) => item.seniorId));
+      const activeSeniors = app.getActiveSeniors(state);
+
+      statRound.textContent = stats.round;
+      statSeniors.textContent = stats.totalSeniors;
+      statAssigned.textContent = stats.assignedCount;
+
+      statusPills.innerHTML = "";
+      addPill("เหลือสุ่มได้", String(stats.availableCount));
+      addPill("สุ่มแล้ว", String(stats.assignedCount));
+      addPill("อัปเดตล่าสุด", app.formatDateTime(state.updatedAt));
+
+      restockButton.disabled = !stats.exhausted;
+      if (stats.exhausted) {
+        showStatus(restockStatus, "รุ่นพี่ถูกสุ่มครบแล้ว พร้อมรีสต็อกเพื่อเริ่มรอบใหม่", "success");
+      } else if (stats.emptyRoster) {
+        showStatus(restockStatus, "ยังไม่มีรายชื่อรุ่นพี่ในระบบ", "error");
+      } else {
+        showStatus(restockStatus, "ยังรีสต็อกไม่ได้จนกว่าจะสุ่มพี่ครบทุกคนในรอบนี้", "");
+      }
+
+      seniorTableBody.innerHTML = activeSeniors.map(function (senior) {
+        const locked = currentAssignedIds.has(senior.id);
+        return `
+          <tr>
+            <td>${escapeHtml(senior.name)}</td>
+            <td>${escapeHtml(senior.code || "-")}</td>
+            <td>${escapeHtml(senior.contact || "-")}</td>
+            <td>${escapeHtml(senior.hint || "-")}</td>
+            <td>${locked ? "ถูกสุ่มแล้ว" : "พร้อมสุ่ม"}</td>
+            <td>
+              <div class="mini-actions">
+                <button class="mini-button" type="button" data-remove-id="${senior.id}" ${locked ? "disabled" : ""}>ลบ</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      seniorEmptyState.textContent = activeSeniors.length
+        ? ""
+        : "ยังไม่มีรายชื่อรุ่นพี่ในระบบ สามารถเพิ่มทีละคนหรือใช้ bulk import ได้จากด้านบน";
+
+      assignmentTableBody.innerHTML = currentAssignments.map(function (assignment) {
+        return `
+          <tr>
+            <td>${escapeHtml(assignment.freshmanName)}</td>
+            <td>${escapeHtml(assignment.freshmanEmail)}</td>
+            <td>${escapeHtml(assignment.seniorName)}${assignment.seniorCode ? " (" + escapeHtml(assignment.seniorCode) + ")" : ""}</td>
+            <td>${escapeHtml(app.formatDateTime(assignment.assignedAt))}</td>
+          </tr>
+        `;
+      }).join("");
+
+      assignmentEmptyState.textContent = currentAssignments.length
+        ? ""
+        : "ยังไม่มีการสุ่มในรอบนี้ เมื่อฝั่ง Dek69 กดสุ่ม รายการจะแสดงที่นี่ทันที";
+
+      seniorTableBody.querySelectorAll("[data-remove-id]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          try {
+            app.removeSenior(button.getAttribute("data-remove-id"));
+            showStatus(addSeniorStatus, "ลบรายชื่อรุ่นพี่สำเร็จ", "success");
+          } catch (error) {
+            showStatus(addSeniorStatus, error.message || "ลบรายชื่อไม่สำเร็จ", "error");
+          }
+        });
+      });
+    });
+
+    function addPill(label, value) {
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.innerHTML = "<strong>" + escapeHtml(label) + ":</strong> " + escapeHtml(value);
+      statusPills.appendChild(pill);
+    }
+
+    function showStatus(element, message, type) {
+      element.textContent = message;
+      element.className = "status-message" + (type ? " " + type : "");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>

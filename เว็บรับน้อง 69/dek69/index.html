@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dek 69 Random Senior</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="page page-dashboard">
+    <section class="panel hero-panel">
+      <div class="split-header">
+        <div>
+          <div class="tag">Dek69 Random Pairing Console</div>
+          <h1 class="title">สุ่ม <span class="accent">พี่รหัส</span> Dek 69</h1>
+          <p class="subtitle">
+            กรอกชื่อเล่นและอีเมลมหาวิทยาลัยของน้องเพื่อสุ่มพี่รหัสแบบไม่ซ้ำในรอบปัจจุบัน
+            หากน้องคนเดิมกดซ้ำ ระบบจะคืนผลเดิมทันทีและไม่กินโควตาพี่เพิ่ม
+          </p>
+        </div>
+        <div class="toolbar">
+          <span class="live-indicator">Live Sync</span>
+          <a class="nav-link" href="../">กลับหน้า Login</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Round</span>
+          <strong id="roundNumber" class="stat-value">1</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Available Seniors</span>
+          <strong id="availableCount" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Assigned This Round</span>
+          <strong id="assignedCount" class="stat-value">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel form-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Freshman Input</span>
+            <h2>กรอกข้อมูลเพื่อสุ่ม</h2>
+          </div>
+        </div>
+
+        <form id="drawForm" class="stack-form" novalidate>
+          <div class="field">
+            <label for="freshmanName">ชื่อเล่น / ชื่อที่ใช้แสดงผล</label>
+            <input
+              id="freshmanName"
+              name="freshmanName"
+              type="text"
+              placeholder="เช่น นิว, ปลั๊ก, ฟ้า"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="freshmanEmail">อีเมลมหาวิทยาลัย</label>
+            <input
+              id="freshmanEmail"
+              name="freshmanEmail"
+              type="email"
+              placeholder="student@msu.ac.th"
+              autocomplete="email"
+              required
+            >
+            <small class="hint">ใช้อีเมล `@msu.ac.th` เท่านั้น และ 1 อีเมลจะสุ่มได้ 1 ครั้งต่อรอบ</small>
+          </div>
+
+          <button id="drawButton" class="primary-button" type="submit">RANDOM SENIOR</button>
+          <div id="drawStatus" class="status-message" aria-live="polite"></div>
+        </form>
+
+        <div class="note-box">
+          ถ้าหน้านี้ขึ้นว่าไม่มีรุ่นพี่ให้สุ่ม แปลว่ายังไม่ได้เพิ่มรายชื่อ
+          หรือรอบปัจจุบันถูกสุ่มครบทุกคนแล้วและต้องรอผู้ดูแลรีสต็อกก่อน
+        </div>
+      </section>
+
+      <section class="panel content-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Random Result</span>
+            <h2>ผลการสุ่ม</h2>
+          </div>
+        </div>
+
+        <div id="resultCard" class="result-card">
+          <h3 id="resultHeadline">ได้คำใบ้ของพี่รหัสแล้ว</h3>
+          <p id="resultHint" class="result-name">-</p>
+          <div class="result-meta">
+            <span><strong>รอบการสุ่ม:</strong> <span id="resultRound">-</span></span>
+            <span><strong>เวลา:</strong> <span id="resultTime">-</span></span>
+          </div>
+          <p class="hint" style="margin-top:14px;">ลองทายดูว่าพี่รหัสคือใคร — ระบบจะยังไม่เฉลยชื่อ</p>
+        </div>
+
+        <div class="panel-footnote">
+          ฝั่งรุ่นพี่ที่เปิดหน้า `senior/` ไว้จะเห็นผลการสุ่มใหม่นี้ทันทีผ่านการซิงก์ข้อมูลในเบราว์เซอร์เดียวกัน
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="../app.js"></script>
+  <script>
+    const app = window.Dek69App;
+    const drawForm = document.getElementById("drawForm");
+    const freshmanNameInput = document.getElementById("freshmanName");
+    const freshmanEmailInput = document.getElementById("freshmanEmail");
+    const drawButton = document.getElementById("drawButton");
+    const drawStatus = document.getElementById("drawStatus");
+    const roundNumber = document.getElementById("roundNumber");
+    const availableCount = document.getElementById("availableCount");
+    const assignedCount = document.getElementById("assignedCount");
+    const resultCard = document.getElementById("resultCard");
+    const resultHeadline = document.getElementById("resultHeadline");
+    const resultHint = document.getElementById("resultHint");
+    const resultRound = document.getElementById("resultRound");
+    const resultTime = document.getElementById("resultTime");
+    const currentUser = app.getCurrentUser();
+
+    if (currentUser && currentUser.email) {
+      freshmanEmailInput.value = currentUser.email;
+      if (currentUser.name) {
+        freshmanNameInput.value = currentUser.name;
+      }
+    }
+
+    drawForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      try {
+        const result = app.drawSenior({
+          freshmanName: freshmanNameInput.value,
+          freshmanEmail: freshmanEmailInput.value
+        });
+
+        app.setCurrentUser({
+          name: freshmanNameInput.value,
+          email: freshmanEmailInput.value,
+          remember: true
+        });
+
+        renderAssignment(result.assignment, result.alreadyAssigned);
+        showStatus(
+          result.alreadyAssigned
+            ? "อีเมลนี้เคยสุ่มแล้วในรอบปัจจุบัน ระบบจึงแสดงคำใบ้เดิมให้"
+            : "สุ่มได้คำใบ้ของพี่รหัสแล้ว ลองทายดูว่าเป็นใคร"
+          ,
+          "success"
+        );
+      } catch (error) {
+        showStatus(error.message || "เกิดข้อผิดพลาดระหว่างการสุ่ม", "error");
+      }
+    });
+
+    app.subscribe(function (state) {
+      const stats = app.getStats(state);
+      roundNumber.textContent = stats.round;
+      availableCount.textContent = stats.availableCount;
+      assignedCount.textContent = stats.assignedCount;
+
+      if (stats.emptyRoster) {
+        drawButton.disabled = true;
+        showStatus("ยังไม่มีรายชื่อรุ่นพี่ในระบบ", "error");
+      } else if (stats.exhausted) {
+        drawButton.disabled = true;
+        showStatus("พี่รหัสในรอบนี้ถูกสุ่มครบแล้ว รอฝั่งรุ่นพี่รีสต็อกก่อน", "error");
+      } else if (!drawStatus.classList.contains("success")) {
+        drawButton.disabled = false;
+        showStatus("พร้อมสุ่มพี่รหัสในรอบปัจจุบัน", "");
+      } else {
+        drawButton.disabled = false;
+      }
+    });
+
+    function renderAssignment(assignment, alreadyAssigned) {
+      resultCard.classList.add("visible");
+      resultHeadline.textContent = alreadyAssigned ? "คำใบ้เดิมของคุณในรอบนี้" : "ได้คำใบ้ของพี่รหัสแล้ว";
+      resultHint.textContent = assignment.seniorHint || "(ยังไม่มีคำใบ้สำหรับพี่คนนี้)";
+      resultRound.textContent = assignment.round;
+      resultTime.textContent = app.formatDateTime(assignment.assignedAt);
+    }
+
+    function showStatus(message, type) {
+      drawStatus.textContent = message;
+      drawStatus.className = "status-message" + (type ? " " + type : "");
+    }
+  </script>
+</body>
+</html>

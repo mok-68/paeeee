@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dek 69 ComSci MSU Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <main class="page page-login">
+    <section class="hero-panel panel">
+      <div class="tag">MSU Computer Science Access Node</div>
+      <h1 class="title">
+        Welcome <span class="accent">Dek 69</span><br>
+        ComSci MSU
+      </h1>
+      <p class="subtitle">
+        พื้นที่เข้าสู่ระบบสำหรับน้องใหม่สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยมหาสารคาม
+        ใช้งานด้วยอีเมลมหาวิทยาลัยเท่านั้น เพื่อเข้าสู่หน้าสุ่มพี่รหัสของรุ่น Dek 69
+      </p>
+
+      <div class="stats-grid compact-grid">
+        <article class="stat-card">
+          <span class="stat-label">Domain</span>
+          <strong class="stat-value">@msu.ac.th</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Mode</span>
+          <strong class="stat-value">Login Gateway</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Theme</span>
+          <strong class="stat-value">Cyber IT</strong>
+        </article>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="./dek69/">ไปหน้าสุ่มพี่รหัส</a>
+      </div>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="section-head">
+        <span class="eyebrow">Secure Login</span>
+        <h2>เข้าสู่ระบบ</h2>
+      </div>
+      <p class="panel-copy">
+        กรอกอีเมลมหาวิทยาลัยเพื่อตรวจสอบสิทธิ์ก่อนเข้าใช้งานหน้าสุ่มพี่รหัส
+      </p>
+
+      <form id="loginForm" class="stack-form" novalidate>
+        <div class="field">
+          <label for="email">อีเมลมหาวิทยาลัย</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="example@msu.ac.th"
+            autocomplete="email"
+            required
+          >
+          <small class="hint">ระบบรับเฉพาะอีเมลที่ลงท้ายด้วย `@msu.ac.th`</small>
+        </div>
+
+        <div class="field">
+          <label for="password">รหัสผ่าน</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="กรอกรหัสผ่าน"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <label class="checkbox-row" for="remember">
+          <input id="remember" name="remember" type="checkbox">
+          จดจำอีเมลสำหรับการเข้าใช้งานครั้งถัดไป
+        </label>
+
+        <button class="primary-button" type="submit">ENTER SYSTEM</button>
+        <div id="statusMessage" class="status-message" aria-live="polite"></div>
+      </form>
+
+      <div class="panel-footnote">
+        เมื่อผ่านการตรวจสอบ ระบบจะพาไปที่ path <strong>`dek69/`</strong>
+        ส่วนผู้ดูแลหรือรุ่นพี่สามารถเปิด path <strong>`senior/`</strong> เพื่อดูผลและจัดการรายชื่อ
+      </div>
+    </section>
+  </main>
+</body>
+</html>
